@@ -17,8 +17,8 @@ Runs the test suite once with Vitest.
 
 Checks TypeScript types and builds the production app into the `dist` folder.
 
-`npm start` and `npm run build` generate `public/records.yaml` from the repository's
-root `records.yaml` before serving or building. The sync script derives all-time
+`npm start` and `npm run build` generate `public/records.json` from the repository's
+root `records.json` before serving or building. The sync script derives all-time
 totals, best-in-one-day records and personal bests from the daily log. Push-up and
 pull-up personal bests use the largest set in `breakdown`; bouldering uses the
-highest grade. Restart the dev server after changing the source YAML file.
+highest grade. Restart the dev server after changing the source JSON file.

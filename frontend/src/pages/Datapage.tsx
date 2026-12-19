@@ -48,7 +48,7 @@ const Datapage = () => {
     };
 
     if (isLoading) return <div className="grid min-h-[50vh] place-items-center"><div className="h-9 w-9 animate-spin rounded-full border-2 border-white/10 border-t-lime-300" /></div>;
-    if (error || !records) return <div role="alert" className="rounded-2xl border border-rose-400/20 bg-rose-400/10 p-5 text-sm text-rose-200">{error ?? "Could not load records.yaml"}</div>;
+    if (error || !records) return <div role="alert" className="rounded-2xl border border-rose-400/20 bg-rose-400/10 p-5 text-sm text-rose-200">{error ?? "Could not load records.json"}</div>;
 
     return (
         <div className="space-y-8">

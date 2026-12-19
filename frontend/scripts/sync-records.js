@@ -1,21 +1,20 @@
 /**
  * Builds the frontend's records file from the repository's daily log. Totals
  * and best single efforts are derived here so they don't need to be maintained
- * separately in the source YAML.
+ * separately in the source JSON.
  */
 const fs = require("fs");
 const path = require("path");
-const { dump, JSON_SCHEMA, load } = require("js-yaml");
 
-const source = path.resolve(__dirname, "../../records.yaml");
-const destination = path.resolve(__dirname, "../public/records.yaml");
+const source = path.resolve(__dirname, "../../records.json");
+const destination = path.resolve(__dirname, "../public/records.json");
 
 if (!fs.existsSync(source)) {
     console.error(`Could not find records file at ${source}`);
     process.exit(1);
 }
 
-const sourceRecords = load(fs.readFileSync(source, "utf8"), { schema: JSON_SCHEMA });
+const sourceRecords = JSON.parse(fs.readFileSync(source, "utf8"));
 
 if (!sourceRecords || !Array.isArray(sourceRecords.daily_logs)) {
     console.error("The records file must contain a daily_logs list");
@@ -107,6 +106,6 @@ const records = {
 };
 
 fs.mkdirSync(path.dirname(destination), { recursive: true });
-fs.writeFileSync(destination, dump(records, { lineWidth: -1 }));
+fs.writeFileSync(destination, JSON.stringify(records, null, 2) + "\n");
 
 console.log(`Generated ${path.relative(process.cwd(), destination)} from ${path.relative(process.cwd(), source)}`);

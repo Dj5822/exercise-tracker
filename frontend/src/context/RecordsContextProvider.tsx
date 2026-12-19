@@ -1,4 +1,3 @@
-import { JSON_SCHEMA, load } from "js-yaml";
 import React, { ReactNode, useEffect, useState } from "react";
 import { Records } from "../types/records";
 
@@ -28,18 +27,15 @@ export const RecordsProvider = ({ children }: Props) => {
 
         async function fetchRecords() {
             try {
-                const response = await fetch(`${import.meta.env.BASE_URL}records.yaml`);
+                const response = await fetch(`${import.meta.env.BASE_URL}records.json`);
                 if (!response.ok) {
-                    throw new Error(`Failed to load records.yaml (${response.status})`);
+                    throw new Error(`Failed to load records.json (${response.status})`);
                 }
 
-                const contents = await response.text();
-                // JSON_SCHEMA keeps dates as strings instead of parsing them
-                // into Date objects, which keeps grouping and formatting simple.
-                const parsed = load(contents, { schema: JSON_SCHEMA }) as Records;
+                const parsed = await response.json() as Records;
 
                 if (!parsed) {
-                    throw new Error("records.yaml is empty");
+                    throw new Error("records.json is empty");
                 }
 
                 if (!cancelled) {
@@ -48,7 +44,7 @@ export const RecordsProvider = ({ children }: Props) => {
                 }
             } catch (err) {
                 if (!cancelled) {
-                    setError(err instanceof Error ? err.message : "Could not load records.yaml");
+                    setError(err instanceof Error ? err.message : "Could not load records.json");
                 }
             } finally {
                 if (!cancelled) {

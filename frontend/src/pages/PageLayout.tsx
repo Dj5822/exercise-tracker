@@ -32,7 +32,7 @@ export default function PageLayout() {
                 </nav>
                 <div className="mt-auto rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-4">
                     <div className="mb-2 flex items-center gap-2"><span className="h-2 w-2 rounded-full bg-lime-300"/><span className="text-xs font-semibold">Personal tracker</span></div>
-                    <p className="text-xs leading-relaxed text-[var(--text-muted)]">records.yaml · read only</p>
+                    <p className="text-xs leading-relaxed text-[var(--text-muted)]">records.json · read only</p>
                 </div>
             </aside>
 
