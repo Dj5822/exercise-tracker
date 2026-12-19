@@ -1,4 +1,8 @@
 daily_logs:
+  - date: 2026-12-19
+    activities:
+      - type: park_run
+        duration: 15 min 34 sec
   - date: 2026-08-23
     activities:
       - type: park_run
