@@ -1,6 +1,28 @@
 {
   "daily_logs": [
     {
+      "date": "2026-12-24",
+      "activities": [
+        {
+          "type": "park_run",
+          "duration": "14 min 51 sec"
+        }
+      ]
+    },
+   {
+      "date": "2026-12-22",
+      "activities": [
+        {
+          "type": "muscle_ups",
+          "count": 2
+        },
+        {
+          "type": "pull_ups",
+          "count": 5 
+        }
+      ]
+    },
+    {
       "date": "2026-12-19",
       "activities": [
         {
